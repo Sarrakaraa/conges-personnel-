@@ -34,7 +34,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Erreur"
         "403":
-          description: Salarié hors périmètre de la version 1 (contrat ni CDI ni CDD)
+          description: Salarié hors périmètre de la version 1 (contrat ni CDI ni CDD), ou demande pour un autre salarié faite par un utilisateur qui n'est pas la directrice RH
           content:
             application/json:
               schema:
@@ -143,6 +143,10 @@ components:
           type: string
           format: date
           example: "2026-12-23"
+        salarie:
+          type: string
+          description: Réservé à la directrice RH, qui saisit la demande d'un salarié (dérogation RM-10, limite de 3 absents)
+          example: E01
     DemandeConge:
       type: object
       properties:
